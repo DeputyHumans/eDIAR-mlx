@@ -43,7 +43,7 @@ let metrics = try await session.metrics()
 await session.cancel()
 ```
 
-`EDiarizer` is an actor. It owns immutable weights and isolates every session's mutable model, cache, clustering and speaker-ID state. Its inference operations contain no suspension while touching MLX arrays. Session objects are Sendable handles, not separate models. Multiple sessions share weights and run serially per engine. Keep one engine per workload to avoid duplicating weights. Feed each session from one ordered producer; concurrent callers are serialized but their input order is the caller's responsibility.
+`EDiarizer` is an actor. Its synchronous initializer validates and loads the weights; construct it off the main thread (for example in `Task.detached`, as the sample does). It owns immutable weights and isolates every session's mutable model, cache, clustering and speaker-ID state. Its inference operations contain no suspension while touching MLX arrays. Session objects are Sendable handles, not separate models. Multiple sessions share weights and run serially per engine. Keep one engine per workload to avoid duplicating weights. Feed each session from one ordered producer; concurrent callers are serialized but their input order is the caller's responsibility.
 
 Inference explicitly scopes MLX operations to the GPU, even if a host uses a CPU default. Inputs are copied; caller buffers can be reused after `feed` returns. A large feed is internally divided into 100 ms blocks, preserving results across transport chunk boundaries. `finish` is idempotent; feed after finish throws until `reset`. Reset clears the session's model caches, labels and speaker registry. `cancel` releases session state. Dropping a session also schedules release, but explicit cancellation gives deterministic lifecycle control. Cancellation takes effect between synchronous inference requests, not midway through a Metal operation.
 
@@ -56,7 +56,7 @@ Each `DiarizationUpdate` reports:
 - `processingMilliseconds`: time spent in that internal 100 ms processing call; time a request spent waiting for the actor is excluded.
 - Optional PCA projections and speaker centroids, for visualization only. They do not affect labels.
 
-`segments()` merges brief gaps like upstream and preserves overlap. IDs start at zero and persist within a session. They are anonymous labels, not recognition of known people. The default 90-second window and 10-second revision horizon are validated settings; changing them can change accuracy. Zero revision duration is supported. Values are validated before allocating a session.
+`segments()` merges brief gaps like upstream and preserves overlap. IDs start at zero and persist within a session. They are anonymous labels, not recognition of known people. The default 90-second window and 10-second revision horizon are validated settings; changing them can change accuracy. Zero revision duration is supported. Windows must be between 2 and 3,600 seconds; the revision horizon must fit inside the window. Values are validated before allocating a session.
 
 ## Audio capture
 

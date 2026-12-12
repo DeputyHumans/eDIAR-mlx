@@ -58,9 +58,9 @@ public struct DiarizationConfiguration: Sendable {
     public init() {}
     func validate() throws {
         guard windowSeconds.isFinite, revisionSeconds.isFinite,
-              windowSeconds >= 2, revisionSeconds >= 0,
+              windowSeconds >= 2, windowSeconds <= 3600, revisionSeconds >= 0,
               revisionSeconds <= windowSeconds else {
-            throw DiarizationError.invalidInput("Require windowSeconds >= 2 and 0 <= revisionSeconds <= windowSeconds.")
+            throw DiarizationError.invalidInput("Require 2 <= windowSeconds <= 3600 and 0 <= revisionSeconds <= windowSeconds.")
         }
     }
 }

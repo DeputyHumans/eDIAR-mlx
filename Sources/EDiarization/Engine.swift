@@ -33,7 +33,8 @@ final class NativeSession {
         let tau = min(probs.end, e0.end)
         guard tau >= 20 || (final && tau > 0) else { return nil }
         guard final || (tau > sent && (sent == 0 || tau - sent >= config.latency.chunk)) else { return nil }
-        let lo = max(0, tau - Int(config.windowSeconds / 0.08))
+        // Include every unseen frame when initial warm-up exceeds a custom short window.
+        let lo = max(0, min(sent, tau - Int(config.windowSeconds / 0.08)))
         let embeddings = (lo..<tau).map { $0 < e9.end ? e9[$0] : e0[$0] }
         let refitStart = Date()
         let fit = slotClustering(embeddings, (lo..<tau).map { probs[$0] }, forceSaturated: saturated)

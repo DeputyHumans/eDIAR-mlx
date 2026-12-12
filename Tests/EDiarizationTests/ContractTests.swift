@@ -58,3 +58,8 @@ import AVFoundation
     #expect(zip(whole, split).allSatisfy { abs($0 - $1) < 1e-5 })
     #expect(whole.contains { abs($0) > 0.1 })
 }
+
+@Test func unrepresentableWindowIsRejected() {
+    var config = DiarizationConfiguration(); config.windowSeconds = .greatestFiniteMagnitude
+    #expect(throws: DiarizationError.self) { try config.validate() }
+}

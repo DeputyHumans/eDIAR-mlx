@@ -82,3 +82,21 @@ def test_offline_empty_silence_and_short_audio(engine):
             assert engine.diarize(np.zeros(length, np.float32)) == []
     finally:
         engine.streaming = True
+
+
+def test_short_window_includes_initial_frames(engine):
+    engine.live_kwargs = {"window_s": 2, "horizon_s": 0}
+    try:
+        session = engine.new_session()
+    finally:
+        engine.live_kwargs = {}
+    try:
+        import soundfile as sf
+        audio, _ = sf.read("artifacts/openspk/libri_K2_t0.wav", dtype="float32")
+        pcm = (np.clip(audio[:4*16000], -1, 1)*32767).astype("<i2").tobytes()
+        updates = session.feed(pcm) + session.feed(None, flush=True)
+        indices = [f[0] for u in updates for f in u["new"]]
+        assert indices == list(range(updates[-1]["tau"]))
+        assert session.segments()
+    finally:
+        session.close()

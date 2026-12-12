@@ -25,6 +25,9 @@ class BuildNative(build_py):
         super().run()
         products = ROOT / "build/DerivedData/Build/Products/Release"
         target = Path(self.build_lib) / "ediar_mlx/lib"
+        # Dependency checkout licenses may be read-only; recreate staged resources
+        # so a second build does not try to overwrite a read-only copied license.
+        if target.exists(): shutil.rmtree(target)
         target.mkdir(parents=True, exist_ok=True)
         library = target / "libEDiarizationC.dylib"
         shutil.copy2(products / "PackageFrameworks/EDiarizationC.framework/EDiarizationC", library)

@@ -19,7 +19,7 @@ Add this repository as a package dependency in Xcode, select the `EDiarization` 
 ```swift
 .package(url: "https://github.com/DeputyHumans/eDIAR-mlx", from: "0.1.0")
 // Target dependency:
-.product(name: "EDiarization", package: "eDIAR-mlx")
+.product(name: "EDiarization", package: "ediar-mlx")
 ```
 
 Convert the models once using the command below, then add the resulting `Models` directory to your app's resources, preserving its directory structure.
