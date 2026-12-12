@@ -1,0 +1,32 @@
+[
+  {
+    "speakerID": 0,
+    "start": 0.88,
+    "end": 4.88
+  },
+  {
+    "speakerID": 1,
+    "start": 5.2,
+    "end": 8.24
+  },
+  {
+    "speakerID": 1,
+    "start": 8.72,
+    "end": 11.92
+  },
+  {
+    "speakerID": 0,
+    "start": 12.56,
+    "end": 16.8
+  },
+  {
+    "speakerID": 0,
+    "start": 17.04,
+    "end": 19.04
+  },
+  {
+    "speakerID": 1,
+    "start": 19.84,
+    "end": 24
+  }
+]

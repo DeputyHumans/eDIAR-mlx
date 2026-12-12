@@ -19,5 +19,11 @@
   "upstream_commit": "0b473dea39102c17c4e5527ebef0b78e20a1bac5",
   "mlx_swift": "0.33.1",
   "precision": "float32, MLX_ENABLE_TF32=0",
-  "cache_limit_bytes": 268435456
+  "cache_limit_bytes": 268435456,
+  "model_sources": {
+    "nvidia/Nemotron-3-Diarization": "52a432672732425e4c19765b9fec9b5810e6f4ba",
+    "Wespeaker/wespeaker-voxceleb-resnet34-LM": "f0c48c298fd835726c27956a5d617bad7115627e"
+  },
+  "validated_code_commit": "4b2130dbf304a08647791190fdbe7f8b9966df6d",
+  "release_wheel_sha256": "1f1eb43099b5ea70e25bee008687b7650f8701206f220c9f40d8405b67727894"
 }

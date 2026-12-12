@@ -1,0 +1,522 @@
+{
+  "collar_seconds": 0.25,
+  "overlap_scored": true,
+  "modes": {
+    "low_latency": {
+      "recordings": 18,
+      "mean_reference_der": 16.448144508091225,
+      "mean_native_der": 16.448144508091225,
+      "mean_delta_pp": 0.0,
+      "max_delta_pp": 0.0,
+      "mean_native_rtf": 0.03859809249590301,
+      "max_native_rtf": 0.04607408186754383
+    },
+    "very_low_latency": {
+      "recordings": 18,
+      "mean_reference_der": 16.783566830739037,
+      "mean_native_der": 16.783566830739037,
+      "mean_delta_pp": 0.0,
+      "max_delta_pp": 0.0,
+      "mean_native_rtf": 0.04923242514221372,
+      "max_native_rtf": 0.061485046494682026
+    },
+    "offline": {
+      "recordings": 18,
+      "mean_reference_der": 8.445116625016901,
+      "mean_native_der": 8.448446669930881,
+      "mean_delta_pp": 0.003330044913981034,
+      "max_delta_pp": 0.05994080845165861,
+      "mean_native_rtf": 0.0021531137130678776,
+      "max_native_rtf": 0.00242440749221886
+    }
+  },
+  "recordings": [
+    {
+      "recording": "libri_K10_t0",
+      "mode": "low_latency",
+      "reference_der": 36.77454473475854,
+      "native_der": 36.77454473475854,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04230524809158591,
+      "reference_rtf": 0.3138740970156968
+    },
+    {
+      "recording": "libri_K10_t1",
+      "mode": "low_latency",
+      "reference_der": 28.165253315938305,
+      "native_der": 28.165253315938305,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04450956282133623,
+      "reference_rtf": 0.4094671803365309
+    },
+    {
+      "recording": "libri_K10_t2",
+      "mode": "low_latency",
+      "reference_der": 23.493434231026118,
+      "native_der": 23.493434231026118,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04250232381304469,
+      "reference_rtf": 0.33913336212180073
+    },
+    {
+      "recording": "libri_K12_t0",
+      "mode": "low_latency",
+      "reference_der": 28.741922073995678,
+      "native_der": 28.741922073995678,
+      "delta_pp": 0.0,
+      "native_rtf": 0.045342660734282024,
+      "reference_rtf": 0.3691578786452003
+    },
+    {
+      "recording": "libri_K12_t1",
+      "mode": "low_latency",
+      "reference_der": 36.59845112050583,
+      "native_der": 36.59845112050583,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04607408186754383,
+      "reference_rtf": 0.32522704878717135
+    },
+    {
+      "recording": "libri_K12_t2",
+      "mode": "low_latency",
+      "reference_der": 33.09706664668639,
+      "native_der": 33.09706664668639,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04323237857886997,
+      "reference_rtf": 0.3042138260804916
+    },
+    {
+      "recording": "libri_K2_t0",
+      "mode": "low_latency",
+      "reference_der": 4.095011876484589,
+      "native_der": 4.095011876484589,
+      "delta_pp": 0.0,
+      "native_rtf": 0.02994689870710268,
+      "reference_rtf": 0.18071719143824075
+    },
+    {
+      "recording": "libri_K2_t1",
+      "mode": "low_latency",
+      "reference_der": 10.48845289188636,
+      "native_der": 10.48845289188636,
+      "delta_pp": 0.0,
+      "native_rtf": 0.03191326079235054,
+      "reference_rtf": 0.19505220977240315
+    },
+    {
+      "recording": "libri_K2_t2",
+      "mode": "low_latency",
+      "reference_der": 5.925020374898134,
+      "native_der": 5.925020374898134,
+      "delta_pp": 0.0,
+      "native_rtf": 0.03032775777386732,
+      "reference_rtf": 0.4925568876629162
+    },
+    {
+      "recording": "libri_K4_t0",
+      "mode": "low_latency",
+      "reference_der": 7.077270163564616,
+      "native_der": 7.077270163564616,
+      "delta_pp": 0.0,
+      "native_rtf": 0.03646084931883406,
+      "reference_rtf": 0.3053678652812101
+    },
+    {
+      "recording": "libri_K4_t1",
+      "mode": "low_latency",
+      "reference_der": 7.792558719600903,
+      "native_der": 7.792558719600903,
+      "delta_pp": 0.0,
+      "native_rtf": 0.034720381735551864,
+      "reference_rtf": 0.2501294179214516
+    },
+    {
+      "recording": "libri_K4_t2",
+      "mode": "low_latency",
+      "reference_der": 8.144067796610168,
+      "native_der": 8.144067796610168,
+      "delta_pp": 0.0,
+      "native_rtf": 0.034714326043770796,
+      "reference_rtf": 0.23802373661710244
+    },
+    {
+      "recording": "libri_K6_t0",
+      "mode": "low_latency",
+      "reference_der": 8.77110827302403,
+      "native_der": 8.77110827302403,
+      "delta_pp": 0.0,
+      "native_rtf": 0.03644815127384564,
+      "reference_rtf": 0.257001933493447
+    },
+    {
+      "recording": "libri_K6_t1",
+      "mode": "low_latency",
+      "reference_der": 7.5483739561409715,
+      "native_der": 7.5483739561409715,
+      "delta_pp": 0.0,
+      "native_rtf": 0.036745237950704605,
+      "reference_rtf": 0.2609010509419228
+    },
+    {
+      "recording": "libri_K6_t2",
+      "mode": "low_latency",
+      "reference_der": 8.104952166572907,
+      "native_der": 8.104952166572907,
+      "delta_pp": 0.0,
+      "native_rtf": 0.03657563729195723,
+      "reference_rtf": 0.2574197583585464
+    },
+    {
+      "recording": "libri_K8_t0",
+      "mode": "low_latency",
+      "reference_der": 11.540809405380966,
+      "native_der": 11.540809405380966,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04005332436579848,
+      "reference_rtf": 0.27731782646048997
+    },
+    {
+      "recording": "libri_K8_t1",
+      "mode": "low_latency",
+      "reference_der": 7.30636635256263,
+      "native_der": 7.30636635256263,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04097747066703447,
+      "reference_rtf": 0.2942978469276878
+    },
+    {
+      "recording": "libri_K8_t2",
+      "mode": "low_latency",
+      "reference_der": 22.40193704600489,
+      "native_der": 22.40193704600489,
+      "delta_pp": 0.0,
+      "native_rtf": 0.041916113098773834,
+      "reference_rtf": 0.26303978288895913
+    },
+    {
+      "recording": "libri_K10_t0",
+      "mode": "very_low_latency",
+      "reference_der": 35.2721694378464,
+      "native_der": 35.2721694378464,
+      "delta_pp": 0.0,
+      "native_rtf": 0.05491787931321,
+      "reference_rtf": 0.4192244948546359
+    },
+    {
+      "recording": "libri_K10_t1",
+      "mode": "very_low_latency",
+      "reference_der": 27.110241356816754,
+      "native_der": 27.110241356816754,
+      "delta_pp": 0.0,
+      "native_rtf": 0.05970056006688249,
+      "reference_rtf": 0.44257846762261366
+    },
+    {
+      "recording": "libri_K10_t2",
+      "mode": "very_low_latency",
+      "reference_der": 23.843311818384212,
+      "native_der": 23.843311818384212,
+      "delta_pp": 0.0,
+      "native_rtf": 0.05542006832597758,
+      "reference_rtf": 0.5985616886307766
+    },
+    {
+      "recording": "libri_K12_t0",
+      "mode": "very_low_latency",
+      "reference_der": 33.52858924454857,
+      "native_der": 33.52858924454857,
+      "delta_pp": 0.0,
+      "native_rtf": 0.05926290289360913,
+      "reference_rtf": 0.47793186536760773
+    },
+    {
+      "recording": "libri_K12_t1",
+      "mode": "very_low_latency",
+      "reference_der": 34.00052377567438,
+      "native_der": 34.00052377567438,
+      "delta_pp": 0.0,
+      "native_rtf": 0.061485046494682026,
+      "reference_rtf": 0.4636367036344865
+    },
+    {
+      "recording": "libri_K12_t2",
+      "mode": "very_low_latency",
+      "reference_der": 34.16176525680894,
+      "native_der": 34.16176525680894,
+      "delta_pp": 0.0,
+      "native_rtf": 0.05529702037222203,
+      "reference_rtf": 0.4446737300832499
+    },
+    {
+      "recording": "libri_K2_t0",
+      "mode": "very_low_latency",
+      "reference_der": 4.095011876484589,
+      "native_der": 4.095011876484589,
+      "delta_pp": 0.0,
+      "native_rtf": 0.040303721624558315,
+      "reference_rtf": 0.24567801474375878
+    },
+    {
+      "recording": "libri_K2_t1",
+      "mode": "very_low_latency",
+      "reference_der": 9.834457388105449,
+      "native_der": 9.834457388105449,
+      "delta_pp": 0.0,
+      "native_rtf": 0.03964304212112994,
+      "reference_rtf": 0.2614088928715416
+    },
+    {
+      "recording": "libri_K2_t2",
+      "mode": "very_low_latency",
+      "reference_der": 7.229013854930735,
+      "native_der": 7.229013854930735,
+      "delta_pp": 0.0,
+      "native_rtf": 0.03848309976558421,
+      "reference_rtf": 0.2627356988188851
+    },
+    {
+      "recording": "libri_K4_t0",
+      "mode": "very_low_latency",
+      "reference_der": 8.52115059221662,
+      "native_der": 8.52115059221662,
+      "delta_pp": 0.0,
+      "native_rtf": 0.042539936402694066,
+      "reference_rtf": 0.34503125437181625
+    },
+    {
+      "recording": "libri_K4_t1",
+      "mode": "very_low_latency",
+      "reference_der": 8.854707960922864,
+      "native_der": 8.854707960922864,
+      "delta_pp": 0.0,
+      "native_rtf": 0.043485383651685,
+      "reference_rtf": 0.37304462369048474
+    },
+    {
+      "recording": "libri_K4_t2",
+      "mode": "very_low_latency",
+      "reference_der": 8.815677966101694,
+      "native_der": 8.815677966101694,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04273497757071388,
+      "reference_rtf": 0.568072258984902
+    },
+    {
+      "recording": "libri_K6_t0",
+      "mode": "very_low_latency",
+      "reference_der": 8.590889740315067,
+      "native_der": 8.590889740315067,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04574398680465191,
+      "reference_rtf": 0.6652433486559897
+    },
+    {
+      "recording": "libri_K6_t1",
+      "mode": "very_low_latency",
+      "reference_der": 8.198791499762395,
+      "native_der": 8.198791499762395,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04631992406218358,
+      "reference_rtf": 0.3779113086153031
+    },
+    {
+      "recording": "libri_K6_t2",
+      "mode": "very_low_latency",
+      "reference_der": 8.217501406865537,
+      "native_der": 8.217501406865537,
+      "delta_pp": 0.0,
+      "native_rtf": 0.04661896958614074,
+      "reference_rtf": 0.40191511413930825
+    },
+    {
+      "recording": "libri_K8_t0",
+      "mode": "very_low_latency",
+      "reference_der": 11.566809857562735,
+      "native_der": 11.566809857562735,
+      "delta_pp": 0.0,
+      "native_rtf": 0.050272994888195144,
+      "reference_rtf": 0.4053184726918008
+    },
+    {
+      "recording": "libri_K8_t1",
+      "mode": "very_low_latency",
+      "reference_der": 7.30636635256263,
+      "native_der": 7.30636635256263,
+      "delta_pp": 0.0,
+      "native_rtf": 0.052881648872626294,
+      "reference_rtf": 0.41570033696097614
+    },
+    {
+      "recording": "libri_K8_t2",
+      "mode": "very_low_latency",
+      "reference_der": 22.95722356739311,
+      "native_der": 22.95722356739311,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0510724897431007,
+      "reference_rtf": 0.3842621434427951
+    },
+    {
+      "recording": "libri_K10_t0",
+      "mode": "offline",
+      "reference_der": 10.638361045130655,
+      "native_der": 10.638361045130655,
+      "delta_pp": 0.0,
+      "native_rtf": 0.002268564599723523,
+      "reference_rtf": 0.02736382463140569
+    },
+    {
+      "recording": "libri_K10_t1",
+      "mode": "offline",
+      "reference_der": 9.722113502935445,
+      "native_der": 9.722113502935445,
+      "delta_pp": 0.0,
+      "native_rtf": 0.002258247753004909,
+      "reference_rtf": 0.03814191876953875
+    },
+    {
+      "recording": "libri_K10_t2",
+      "mode": "offline",
+      "reference_der": 12.210104607166771,
+      "native_der": 12.210104607166771,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0022571616258825473,
+      "reference_rtf": 0.03683333349663405
+    },
+    {
+      "recording": "libri_K12_t0",
+      "mode": "offline",
+      "reference_der": 8.286156985752651,
+      "native_der": 8.286156985752651,
+      "delta_pp": 0.0,
+      "native_rtf": 0.002250784146667977,
+      "reference_rtf": 0.03725658524214324
+    },
+    {
+      "recording": "libri_K12_t1",
+      "mode": "offline",
+      "reference_der": 11.064386995398241,
+      "native_der": 11.064386995398241,
+      "delta_pp": 0.0,
+      "native_rtf": 0.002327930588476868,
+      "reference_rtf": 0.03587510395506225
+    },
+    {
+      "recording": "libri_K12_t2",
+      "mode": "offline",
+      "reference_der": 9.712658749484872,
+      "native_der": 9.77259955793653,
+      "delta_pp": 0.05994080845165861,
+      "native_rtf": 0.0022547955749660136,
+      "reference_rtf": 0.05977117988907835
+    },
+    {
+      "recording": "libri_K2_t0",
+      "mode": "offline",
+      "reference_der": 4.095011876484589,
+      "native_der": 4.095011876484589,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0017974531776825473,
+      "reference_rtf": 0.03572379650758208
+    },
+    {
+      "recording": "libri_K2_t1",
+      "mode": "offline",
+      "reference_der": 10.161455139995912,
+      "native_der": 10.161455139995912,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0020981802383985776,
+      "reference_rtf": 0.049492993724707876
+    },
+    {
+      "recording": "libri_K2_t2",
+      "mode": "offline",
+      "reference_der": 5.925020374898134,
+      "native_der": 5.925020374898134,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0019939971917949354,
+      "reference_rtf": 0.047442235172247896
+    },
+    {
+      "recording": "libri_K4_t0",
+      "mode": "offline",
+      "reference_der": 7.043429216018084,
+      "native_der": 7.043429216018084,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0019410332655220629,
+      "reference_rtf": 0.048572803799859794
+    },
+    {
+      "recording": "libri_K4_t1",
+      "mode": "offline",
+      "reference_der": 7.696944502182489,
+      "native_der": 7.696944502182489,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0018626697760655486,
+      "reference_rtf": 0.046460314642544534
+    },
+    {
+      "recording": "libri_K4_t2",
+      "mode": "offline",
+      "reference_der": 8.144067796610168,
+      "native_der": 8.144067796610168,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0018902014962769846,
+      "reference_rtf": 0.046619528693012426
+    },
+    {
+      "recording": "libri_K6_t0",
+      "mode": "offline",
+      "reference_der": 9.158507166170049,
+      "native_der": 9.158507166170049,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0019453103041687015,
+      "reference_rtf": 0.04079829181718646
+    },
+    {
+      "recording": "libri_K6_t1",
+      "mode": "offline",
+      "reference_der": 7.439744721298144,
+      "native_der": 7.439744721298144,
+      "delta_pp": 0.0,
+      "native_rtf": 0.002152082756682669,
+      "reference_rtf": 0.036258202225954925
+    },
+    {
+      "recording": "libri_K6_t2",
+      "mode": "offline",
+      "reference_der": 8.368036015756921,
+      "native_der": 8.368036015756921,
+      "delta_pp": 0.0,
+      "native_rtf": 0.00223031572784474,
+      "reference_rtf": 0.034610715486506925
+    },
+    {
+      "recording": "libri_K8_t0",
+      "mode": "offline",
+      "reference_der": 9.460773230838807,
+      "native_der": 9.460773230838807,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0024123034473324213,
+      "reference_rtf": 0.07132771654110431
+    },
+    {
+      "recording": "libri_K8_t1",
+      "mode": "offline",
+      "reference_der": 6.582394851758218,
+      "native_der": 6.582394851758218,
+      "delta_pp": 0.0,
+      "native_rtf": 0.00242440749221886,
+      "reference_rtf": 0.05142465193664304
+    },
+    {
+      "recording": "libri_K8_t2",
+      "mode": "offline",
+      "reference_der": 6.302932472424069,
+      "native_der": 6.302932472424069,
+      "delta_pp": 0.0,
+      "native_rtf": 0.0023906076725119124,
+      "reference_rtf": 0.03957893514341772
+    }
+  ],
+  "passed": true
+}

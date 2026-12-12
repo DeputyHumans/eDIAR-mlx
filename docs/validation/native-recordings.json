@@ -1,0 +1,488 @@
+[
+  {
+    "recording": "libri_K10_t0",
+    "mode": "low_latency",
+    "der": 36.77454473475854,
+    "seconds": 4.875222417060286,
+    "audio_seconds": 115.2391875,
+    "rtf": 0.04230524809158591,
+    "speakers": 12
+  },
+  {
+    "recording": "libri_K10_t1",
+    "mode": "low_latency",
+    "der": 28.165253315938305,
+    "seconds": 5.719629042316228,
+    "audio_seconds": 128.503375,
+    "rtf": 0.04450956282133623,
+    "speakers": 16
+  },
+  {
+    "recording": "libri_K10_t2",
+    "mode": "low_latency",
+    "der": 23.493434231026118,
+    "seconds": 5.351706666871905,
+    "audio_seconds": 125.915625,
+    "rtf": 0.04250232381304469,
+    "speakers": 14
+  },
+  {
+    "recording": "libri_K12_t0",
+    "mode": "low_latency",
+    "der": 28.741922073995678,
+    "seconds": 6.748002459295094,
+    "audio_seconds": 148.822375,
+    "rtf": 0.045342660734282024,
+    "speakers": 18
+  },
+  {
+    "recording": "libri_K12_t1",
+    "mode": "low_latency",
+    "der": 36.59845112050583,
+    "seconds": 6.922521374654025,
+    "audio_seconds": 150.247625,
+    "rtf": 0.04607408186754383,
+    "speakers": 21
+  },
+  {
+    "recording": "libri_K12_t2",
+    "mode": "low_latency",
+    "der": 33.09706664668639,
+    "seconds": 6.495489249937236,
+    "audio_seconds": 150.2459375,
+    "rtf": 0.04323237857886997,
+    "speakers": 15
+  },
+  {
+    "recording": "libri_K2_t0",
+    "mode": "low_latency",
+    "der": 4.095011876484589,
+    "seconds": 0.7274120412766933,
+    "audio_seconds": 24.2900625,
+    "rtf": 0.02994689870710268,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K2_t1",
+    "mode": "low_latency",
+    "der": 10.48845289188636,
+    "seconds": 0.885511209256947,
+    "audio_seconds": 27.7474375,
+    "rtf": 0.03191326079235054,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K2_t2",
+    "mode": "low_latency",
+    "der": 5.925020374898134,
+    "seconds": 0.8369930409826338,
+    "audio_seconds": 27.59825,
+    "rtf": 0.03032775777386732,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K4_t0",
+    "mode": "low_latency",
+    "der": 7.077270163564616,
+    "seconds": 1.8271625419147313,
+    "audio_seconds": 50.113,
+    "rtf": 0.03646084931883406,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K4_t1",
+    "mode": "low_latency",
+    "der": 7.792558719600903,
+    "seconds": 1.871730208862573,
+    "audio_seconds": 53.9086875,
+    "rtf": 0.034720381735551864,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K4_t2",
+    "mode": "low_latency",
+    "der": 8.144067796610168,
+    "seconds": 1.833645415958017,
+    "audio_seconds": 52.821,
+    "rtf": 0.034714326043770796,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K6_t0",
+    "mode": "low_latency",
+    "der": 8.77110827302403,
+    "seconds": 2.870054999832064,
+    "audio_seconds": 78.7435,
+    "rtf": 0.03644815127384564,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K6_t1",
+    "mode": "low_latency",
+    "der": 7.5483739561409715,
+    "seconds": 3.0216780421324074,
+    "audio_seconds": 82.2331875,
+    "rtf": 0.036745237950704605,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K6_t2",
+    "mode": "low_latency",
+    "der": 8.104952166572907,
+    "seconds": 2.9070590836927295,
+    "audio_seconds": 79.48075,
+    "rtf": 0.03657563729195723,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K8_t0",
+    "mode": "low_latency",
+    "der": 11.540809405380966,
+    "seconds": 3.9874160839244723,
+    "audio_seconds": 99.5526875,
+    "rtf": 0.04005332436579848,
+    "speakers": 8
+  },
+  {
+    "recording": "libri_K8_t1",
+    "mode": "low_latency",
+    "der": 7.30636635256263,
+    "seconds": 4.026592249982059,
+    "audio_seconds": 98.2635625,
+    "rtf": 0.04097747066703447,
+    "speakers": 8
+  },
+  {
+    "recording": "libri_K8_t2",
+    "mode": "low_latency",
+    "der": 22.40193704600489,
+    "seconds": 4.370794834103435,
+    "audio_seconds": 104.2748125,
+    "rtf": 0.041916113098773834,
+    "speakers": 10
+  },
+  {
+    "recording": "libri_K10_t0",
+    "mode": "very_low_latency",
+    "der": 35.2721694378464,
+    "seconds": 6.328691791277379,
+    "audio_seconds": 115.2391875,
+    "rtf": 0.05491787931321,
+    "speakers": 14
+  },
+  {
+    "recording": "libri_K10_t1",
+    "mode": "very_low_latency",
+    "der": 27.110241356816754,
+    "seconds": 7.671723457984626,
+    "audio_seconds": 128.503375,
+    "rtf": 0.05970056006688249,
+    "speakers": 15
+  },
+  {
+    "recording": "libri_K10_t2",
+    "mode": "very_low_latency",
+    "der": 23.843311818384212,
+    "seconds": 6.978252540808171,
+    "audio_seconds": 125.915625,
+    "rtf": 0.05542006832597758,
+    "speakers": 12
+  },
+  {
+    "recording": "libri_K12_t0",
+    "mode": "very_low_latency",
+    "der": 33.52858924454857,
+    "seconds": 8.819645958021283,
+    "audio_seconds": 148.822375,
+    "rtf": 0.05926290289360913,
+    "speakers": 20
+  },
+  {
+    "recording": "libri_K12_t1",
+    "mode": "very_low_latency",
+    "der": 34.00052377567438,
+    "seconds": 9.237982208840549,
+    "audio_seconds": 150.247625,
+    "rtf": 0.061485046494682026,
+    "speakers": 21
+  },
+  {
+    "recording": "libri_K12_t2",
+    "mode": "very_low_latency",
+    "der": 34.16176525680894,
+    "seconds": 8.308152666781098,
+    "audio_seconds": 150.2459375,
+    "rtf": 0.05529702037222203,
+    "speakers": 15
+  },
+  {
+    "recording": "libri_K2_t0",
+    "mode": "very_low_latency",
+    "der": 4.095011876484589,
+    "seconds": 0.978979917243123,
+    "audio_seconds": 24.2900625,
+    "rtf": 0.040303721624558315,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K2_t1",
+    "mode": "very_low_latency",
+    "der": 9.834457388105449,
+    "seconds": 1.0999928335659206,
+    "audio_seconds": 27.7474375,
+    "rtf": 0.03964304212112994,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K2_t2",
+    "mode": "very_low_latency",
+    "der": 7.229013854930735,
+    "seconds": 1.0620662081055343,
+    "audio_seconds": 27.59825,
+    "rtf": 0.03848309976558421,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K4_t0",
+    "mode": "very_low_latency",
+    "der": 8.52115059221662,
+    "seconds": 2.131803832948208,
+    "audio_seconds": 50.113,
+    "rtf": 0.042539936402694066,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K4_t1",
+    "mode": "very_low_latency",
+    "der": 8.854707960922864,
+    "seconds": 2.3442399580962956,
+    "audio_seconds": 53.9086875,
+    "rtf": 0.043485383651685,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K4_t2",
+    "mode": "very_low_latency",
+    "der": 8.815677966101694,
+    "seconds": 2.2573042502626777,
+    "audio_seconds": 52.821,
+    "rtf": 0.04273497757071388,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K6_t0",
+    "mode": "very_low_latency",
+    "der": 8.590889740315067,
+    "seconds": 3.6020416249521077,
+    "audio_seconds": 78.7435,
+    "rtf": 0.04574398680465191,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K6_t1",
+    "mode": "very_low_latency",
+    "der": 8.198791499762395,
+    "seconds": 3.8090350003913045,
+    "audio_seconds": 82.2331875,
+    "rtf": 0.04631992406218358,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K6_t2",
+    "mode": "very_low_latency",
+    "der": 8.217501406865537,
+    "seconds": 3.7053106669336557,
+    "audio_seconds": 79.48075,
+    "rtf": 0.04661896958614074,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K8_t0",
+    "mode": "very_low_latency",
+    "der": 11.566809857562735,
+    "seconds": 5.004811749793589,
+    "audio_seconds": 99.5526875,
+    "rtf": 0.050272994888195144,
+    "speakers": 8
+  },
+  {
+    "recording": "libri_K8_t1",
+    "mode": "very_low_latency",
+    "der": 7.30636635256263,
+    "seconds": 5.196339209098369,
+    "audio_seconds": 98.2635625,
+    "rtf": 0.052881648872626294,
+    "speakers": 8
+  },
+  {
+    "recording": "libri_K8_t2",
+    "mode": "very_low_latency",
+    "der": 22.95722356739311,
+    "seconds": 5.325574291869998,
+    "audio_seconds": 104.2748125,
+    "rtf": 0.0510724897431007,
+    "speakers": 11
+  },
+  {
+    "recording": "libri_K10_t0",
+    "mode": "offline",
+    "der": 10.638361045130655,
+    "seconds": 0.2614275412634015,
+    "audio_seconds": 115.2391875,
+    "rtf": 0.002268564599723523,
+    "speakers": 10
+  },
+  {
+    "recording": "libri_K10_t1",
+    "mode": "offline",
+    "der": 9.722113502935445,
+    "seconds": 0.2901924578472972,
+    "audio_seconds": 128.503375,
+    "rtf": 0.002258247753004909,
+    "speakers": 10
+  },
+  {
+    "recording": "libri_K10_t2",
+    "mode": "offline",
+    "der": 12.210104607166771,
+    "seconds": 0.28421191684901714,
+    "audio_seconds": 125.915625,
+    "rtf": 0.0022571616258825473,
+    "speakers": 11
+  },
+  {
+    "recording": "libri_K12_t0",
+    "mode": "offline",
+    "der": 8.286156985752651,
+    "seconds": 0.3349670423194766,
+    "audio_seconds": 148.822375,
+    "rtf": 0.002250784146667977,
+    "speakers": 12
+  },
+  {
+    "recording": "libri_K12_t1",
+    "mode": "offline",
+    "der": 11.064386995398241,
+    "seconds": 0.3497660420835018,
+    "audio_seconds": 150.247625,
+    "rtf": 0.002327930588476868,
+    "speakers": 12
+  },
+  {
+    "recording": "libri_K12_t2",
+    "mode": "offline",
+    "der": 9.77259955793653,
+    "seconds": 0.33877387503162026,
+    "audio_seconds": 150.2459375,
+    "rtf": 0.0022547955749660136,
+    "speakers": 13
+  },
+  {
+    "recording": "libri_K2_t0",
+    "mode": "offline",
+    "der": 4.095011876484589,
+    "seconds": 0.04366025002673268,
+    "audio_seconds": 24.2900625,
+    "rtf": 0.0017974531776825473,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K2_t1",
+    "mode": "offline",
+    "der": 10.161455139995912,
+    "seconds": 0.058219125028699636,
+    "audio_seconds": 27.7474375,
+    "rtf": 0.0020981802383985776,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K2_t2",
+    "mode": "offline",
+    "der": 5.925020374898134,
+    "seconds": 0.05503083299845457,
+    "audio_seconds": 27.59825,
+    "rtf": 0.0019939971917949354,
+    "speakers": 2
+  },
+  {
+    "recording": "libri_K4_t0",
+    "mode": "offline",
+    "der": 7.043429216018084,
+    "seconds": 0.09727100003510714,
+    "audio_seconds": 50.113,
+    "rtf": 0.0019410332655220629,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K4_t1",
+    "mode": "offline",
+    "der": 7.696944502182489,
+    "seconds": 0.10041408287361264,
+    "audio_seconds": 53.9086875,
+    "rtf": 0.0018626697760655486,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K4_t2",
+    "mode": "offline",
+    "der": 8.144067796610168,
+    "seconds": 0.09984233323484659,
+    "audio_seconds": 52.821,
+    "rtf": 0.0018902014962769846,
+    "speakers": 4
+  },
+  {
+    "recording": "libri_K6_t0",
+    "mode": "offline",
+    "der": 9.158507166170049,
+    "seconds": 0.15318054193630815,
+    "audio_seconds": 78.7435,
+    "rtf": 0.0019453103041687015,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K6_t1",
+    "mode": "offline",
+    "der": 7.439744721298144,
+    "seconds": 0.17697262484580278,
+    "audio_seconds": 82.2331875,
+    "rtf": 0.002152082756682669,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K6_t2",
+    "mode": "offline",
+    "der": 8.368036015756921,
+    "seconds": 0.17726716678589582,
+    "audio_seconds": 79.48075,
+    "rtf": 0.00223031572784474,
+    "speakers": 6
+  },
+  {
+    "recording": "libri_K8_t0",
+    "mode": "offline",
+    "der": 9.460773230838807,
+    "seconds": 0.24015129124745727,
+    "audio_seconds": 99.5526875,
+    "rtf": 0.0024123034473324213,
+    "speakers": 8
+  },
+  {
+    "recording": "libri_K8_t1",
+    "mode": "offline",
+    "der": 6.582394851758218,
+    "seconds": 0.2382309171371162,
+    "audio_seconds": 98.2635625,
+    "rtf": 0.00242440749221886,
+    "speakers": 8
+  },
+  {
+    "recording": "libri_K8_t2",
+    "mode": "offline",
+    "der": 6.302932472424069,
+    "seconds": 0.24928016681224108,
+    "audio_seconds": 104.2748125,
+    "rtf": 0.0023906076725119124,
+    "speakers": 8
+  }
+]

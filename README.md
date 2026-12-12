@@ -116,7 +116,7 @@ The Python wrapper calls the same native engine through `ctypes`. It supports `d
 | Very low latency | 0.64 s | 0.48 s | 10 s |
 | Offline | Whole recording | One final result | None |
 
-Input-buffer sizes exclude initial clustering warm-up, model compute, audio capture and transport. The first streaming result normally needs about 1.6 seconds of classified frames. Speaker IDs are local to a session; they are not voice identities. Streaming feature buffers are bounded, while returned label history and the speaker registry grow with the recording. Offline inference retains the complete input/features.
+Input-buffer sizes exclude initial clustering warm-up, model compute, audio capture and transport. Initial clustering waits for at least 20 classified frames (1.6 seconds); chunking and lookahead delay the first emitted update further. Speaker IDs are local to a session; they are not voice identities. Streaming feature buffers are bounded, while returned label history and the speaker registry grow with the recording. Offline inference retains the complete input/features.
 
 For reproducible FP32, loading an engine disables MLX TF32 **process-wide**. The default also lowers MLX's process-wide buffer cache limit to at most 256 MiB; Swift hosts can pass `maximumCacheBytes: nil` to retain their own cache policy. These settings affect other MLX workloads in the same process. See [integration details](docs/SWIFT.md).
 

@@ -76,7 +76,7 @@ Install the wheel into a fresh environment outside the checkout and verify no To
 
 ```sh
 EDIAR_SMOKE_AUDIO=artifacts/openspk/libri_K2_t0.wav sh tools/bundle_demo.sh --with-models
-cp -R build/EDiarizationDemo.app /tmp/EDiarizationDemo.app
+ditto build/EDiarizationDemo.app /tmp/EDiarizationDemo.app
 cd /tmp
 env -i PATH=/usr/bin:/bin ./EDiarizationDemo.app/Contents/MacOS/EDiarizationDemo --smoke
 ```
