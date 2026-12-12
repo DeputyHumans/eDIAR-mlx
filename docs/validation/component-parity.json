@@ -1,0 +1,50 @@
+{
+  "causal_embeddings": {
+    "max_absolute": 6.48200511932373e-07,
+    "mean_absolute": 1.0621926804788018e-07,
+    "minimum_cosine": 0.9999998807907104
+  },
+  "centered_embeddings": {
+    "max_absolute": 5.140900611877441e-07,
+    "mean_absolute": 9.807495615632433e-08,
+    "minimum_cosine": 0.9999998807907104
+  },
+  "final_features": {
+    "max_absolute": 5.14984130859375e-05,
+    "mean_absolute": 9.155606335298216e-07
+  },
+  "final_probabilities": {
+    "max_absolute": 5.364418029785156e-06,
+    "mean_absolute": 6.937194996226026e-08
+  },
+  "first_features": {
+    "max_absolute": 9.059906005859375e-05,
+    "mean_absolute": 9.094889037442044e-07
+  },
+  "first_probabilities": {
+    "max_absolute": 6.705522537231445e-06,
+    "mean_absolute": 4.024553490467042e-08
+  },
+  "later_features": {
+    "max_absolute": 5.14984130859375e-05,
+    "mean_absolute": 9.120578852161998e-07
+  },
+  "later_probabilities": {
+    "max_absolute": 1.7285346984863281e-06,
+    "mean_absolute": 2.8937638063553095e-08
+  },
+  "mel": {
+    "max_absolute": 5.412101745605469e-05,
+    "mean_absolute": 8.953607562034449e-07
+  },
+  "pool_embeddings": {
+    "max_absolute": 4.842877388000488e-07,
+    "mean_absolute": 5.609670594708405e-08,
+    "minimum_cosine": 1.0
+  },
+  "resnet_features": {
+    "max_absolute": 1.1801719665527344e-05,
+    "mean_absolute": 9.900142572405457e-08
+  },
+  "clustering": "exact labels and RNG; centroid tolerance 2e-5"
+}

@@ -1,0 +1,26 @@
+name: Native contracts
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          uname -m
+          xcodebuild -version
+          swift --version
+      - name: Swift contracts (no model download)
+        run: >-
+          xcodebuild -scheme EDiarization-Package
+          -destination 'platform=macOS,arch=arm64' -configuration Release
+          -derivedDataPath build/Tests ENABLE_TESTABILITY=YES test
+      - name: Python syntax
+        run: python3 -m compileall -q python tools Tests
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: build/Tests/Logs/Test

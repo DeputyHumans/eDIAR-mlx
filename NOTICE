@@ -8,3 +8,14 @@ Third-party code included (with its own license):
 Models used at run time, downloaded from their own repositories and subject to their own licenses:
 - nvidia/Nemotron-3-Diarization (openmdw-1.1)
 - Wespeaker/wespeaker-voxceleb-resnet34-LM
+
+Apple Silicon port (2026), Deputy Humans contributors:
+- Sources/EDiarization/ contains Swift adaptations of the above model equations,
+  streaming algorithms and slot-conditioned clustering. The spherical e-means
+  implementation in Clustering.swift derives from Meta's MIT implementation;
+  see LICENSES/e-means-MIT.txt. The other port code is Apache-2.0.
+- MLX and MLX Swift (Apple, MIT) and Swift Numerics (Apache-2.0 with Runtime Library
+  Exception) are Swift Package dependencies. Their license files are included
+  in built Python wheels. Use their licenses when redistributing a native app.
+- Converted model bundles retain their source model licenses and attribution.
+  Conversion changes tensor layout only; no weights are trained or quantized.

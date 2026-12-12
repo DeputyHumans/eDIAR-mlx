@@ -1,147 +1,140 @@
-# eDIAR: training-free open-speaker streaming diarization for long meetings and large archives
+# eDIAR for Apple Silicon
 
-**Training-free.** This repository contains the implementation and a precomputed playback demo, but no model weights. It lifts the speaker limit of a fixed-slot
-diarizer ([Nemotron-3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization), 8 slots) by clustering speaker
-embeddings (WeSpeaker ResNet34-LM) *inside a slot*, and only after every slot has been used. The clustering engine is the
-official [e-means](https://github.com/facebookresearch/faiss/tree/main/contrib/e_means) algorithm.
-The streaming system re-clusters a bounded 90 s window every chunk, may revise labels for 10 s, and anchors permanent
-speaker ids to the slots of the head.
+Native **Swift + MLX** speaker diarization for macOS apps. Nemotron-3 Diarization and WeSpeaker ResNet34-LM run on Metal; faithful spherical e-means clustering runs with Accelerate. Everything runs in your process, with no Python, subprocess, or server required by the Swift SDK.
 
-[Paper](https://arxiv.org/abs/2611.18529) · [Run the live microphone demo](https://github.com/KyuDan1/eDIAR#run-the-original-live-server-locally) · [Precomputed playback demo](https://kyudan1.github.io/eDIAR/)
+This is an Apple Silicon port of [KyuDan1/eDIAR](https://github.com/KyuDan1/eDIAR), based on commit `0b473dea`. It preserves streaming speaker IDs, overlapping speakers, a 90-second clustering window, and a 10-second revision horizon. [Original project documentation](docs/UPSTREAM_README.md) remains available.
 
-[Benchmark results (re-scored)](#results-streaming-104-s-input-buffer-der--collar-025-s-overlap-scored)
+| Interface | Intended use |
+|---|---|
+| `EDiarization` Swift package | Embed directly into a macOS application |
+| `ediar-mlx` Python wheel / CLI | uv installation, batch processing and browser demo |
+| `EDiarizationC` C ABI | In-process bindings; used by the Python package |
 
-## Hosted playback demo
+Requirements: **Apple Silicon, macOS 15+, Swift 6.3+ and full Xcode for source builds**. Python wheels require Python 3.11+ and do not require Xcode. The initial release supports macOS, not iOS or Intel Macs. Both models use validated FP32; quantization and reduced precision are not enabled. See [validation and measurements](docs/VALIDATION.md) for tested hardware and scope.
 
-Open the [precomputed playback demo](https://kyudan1.github.io/eDIAR/) to replay five sample conversations and compare diarization results.
-The hosted demo needs no GPU or Python server. For local playback, run `python -m http.server --directory docs` and open http://localhost:8000/.
-This is precomputed playback, not live microphone inference.
+## Embed in a Swift app
 
-GitHub Pages publishes `main` → `/docs` (Settings → Pages → Deploy from a branch).
-`docs/index.html` loads the original audio and replay timelines from the same-origin `docs/replay-source.txt` data asset. The replay does not display the historical scores in that asset.
+Add this repository as a package dependency in Xcode, select the `EDiarization` library product, and build for arm64. A package manifest can use:
 
-## Live microphone demo — run on your own GPU
-
-The live demo runs on **your own CUDA GPU machine**. Follow the
-[installation and server setup guide](https://github.com/KyuDan1/eDIAR#run-the-original-live-server-locally)
-to clone the GitHub repository and install the dependencies. From that repository root:
-
-```sh
-HF_HUB_OFFLINE=0 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4 \
-  python src/live_server.py --host 127.0.0.1 --port 8123 --device cuda
+```swift
+.package(url: "https://github.com/DeputyHumans/eDIAR-mlx", from: "0.1.0")
+// Target dependency:
+.product(name: "EDiarization", package: "eDIAR-mlx")
 ```
 
-1. Wait for **`models ready`** in the server log, then open **http://localhost:8123**.
-2. Choose your microphone and keep **low (1.04 s · 권장)** selected.
-3. Click **● 시작 (Start)**, allow microphone access, and speak. Speaker labels and the timeline update live.
-4. Click **■ 종료 (Stop)**, then **결과 내려받기 (Download results)** to save the labels.
+Convert the models once using the command below, then add the resulting `Models` directory to your app's resources, preserving its directory structure.
 
-If the GPU is on a remote machine, run this on your laptop and open the same localhost URL:
+```swift
+import EDiarization
+import Foundation
 
-```sh
-ssh -N -L 8123:127.0.0.1:8123 user@gpu-host
+let models = Bundle.main.url(forResource: "Models", withExtension: nil)!
+let diarizer = try EDiarizer(modelDirectory: models)
+let segments = try await diarizer.diarize(fileURL: audioURL, streaming: false)
+
+// Microphone/streaming input: 16 kHz mono Float32 samples.
+var config = DiarizationConfiguration()
+config.latency = .low             // .veryLow is also available
+let session = try await diarizer.makeSession(configuration: config)
+let updates = try await session.feed(samples)
+let finalUpdates = try await session.finish()
+let finalSegments = try await session.segments()
+await session.cancel()
 ```
 
-Replace `user@gpu-host` with your server's SSH address. Direct network access requires
-browser-trusted HTTPS for microphone permission; see the setup guide for certificate options.
-The first server launch downloads the upstream models. One session is accepted at a time;
-audio stays in memory and is not saved by the app. Labels may be revised for 10 seconds.
-The 1.04 s / 0.64 s values describe the model input buffer, excluding compute and network delay.
+Feed every audio chunk in order. `newFrames` and `revisions` carry absolute 80 ms frame indices; a frame can contain several speaker IDs. Frames before `committedThroughFrame` will not change in subsequent updates. `finish()` drains the remaining model context and commits the result. Use `PCMConverter` to resample AVAudioEngine buffers off the audio callback.
 
-There is no hosted live demo. The playback link above replays precomputed results.
-
-## Run the original live server locally
-
-Requires a CUDA GPU machine.
+The [Swift integration guide](docs/SWIFT.md) covers resources, concurrency, audio conversion, memory and signing. The [SwiftUI sample](examples/NativeDemo) includes microphone capture and file diarization:
 
 ```sh
-git clone https://github.com/KyuDan1/eDIAR.git && cd eDIAR
-pip install -r requirements.txt -r requirements-live.txt
+EDIAR_SMOKE_AUDIO=artifacts/openspk/libri_K2_t0.wav \
+  sh tools/bundle_demo.sh --with-models
+open build/EDiarizationDemo.app
 ```
 
-The server code is in `src/` (`live_server.py`, `live_pipeline.py`, `live.html`). Start it with the command in the section above.
-The first launch downloads the upstream models (`HF_TOKEN` if they are gated for you; the command above sets `HF_HUB_OFFLINE=0`).
-Browsers only allow microphone access on `localhost` or HTTPS. For direct network access, pass your own certificate:
+Omit `EDIAR_SMOKE_AUDIO` for ordinary use. Omit `--with-models` to choose a model directory in the app. The sample bundle is ad-hoc signed for local development; use your own signing identity and notarization for distribution.
+
+## Install with uv
+
+Install the release wheel directly; this does not install PyTorch:
 
 ```sh
-python src/live_server.py --host 0.0.0.0 --port 8123 --device cuda --cert cert.pem --key key.pem
+uv venv
+uv pip install 'ediar-mlx[live] @ https://github.com/DeputyHumans/eDIAR-mlx/releases/download/v0.1.0/ediar_mlx-0.1.0-py3-none-macosx_15_0_arm64.whl'
 ```
 
-## Usage: streaming or non-streaming
+For a source checkout, Xcode builds the native runtime during installation:
 
-One class, one switch. Everything else (models, clustering, speaker ids) is the same.
+```sh
+git clone https://github.com/DeputyHumans/eDIAR-mlx
+cd eDIAR-mlx
+uv venv --python 3.12
+uv pip install '.[live]'
+```
 
-| | `streaming=True` (default) | `streaming=False` |
-|---|---|---|
-| Audio | arrives in chunks, causal | whole recording at once |
-| Latency | 1.04 s (`latency="low_latency"`) or 0.64 s (`"very_low_latency"`) | none, runs after the recording |
-| Labels | provisional, revised for 10 s, then fixed | final |
-| Clustering | bounded 90 s window, re-run every chunk | all embeddings of the session at once |
-| Use it for | live meetings, long recordings, bounded cost | files, highest accuracy |
-| Paper setting | streaming tables | non-streaming tables |
+Models are separate from the wheel and repository. Convert the pinned original checkpoints once in a conversion environment:
+
+```sh
+uv run --python 3.12 --with torch==2.8.0 --with 'huggingface_hub>=1' \
+  --with safetensors --with librosa==1.0.1 --no-project \
+  python tools/convert_models.py --output models
+```
+
+Alternatively install the wheel's `[convert]` extra and run `ediar-mlx convert --output models`. Conversion uses PyTorch on CPU; inference never imports it. Model loading is local-only and validates SHA-256 checksums, names, shapes and dtype. The converted FP32 bundle is about 404 MiB. Set `EDIAR_MODEL_DIR`, pass `--models`, or use the default `~/Library/Caches/ediar-mlx/models`.
+
+```sh
+.venv/bin/ediar-mlx diarize meeting.wav --models models
+.venv/bin/ediar-mlx diarize meeting.wav --models models --offline
+.venv/bin/ediar-mlx diarize meeting.wav --models models --latency very_low_latency
+.venv/bin/ediar-mlx benchmark meeting.wav --models models
+.venv/bin/ediar-mlx serve --models models
+```
+
+Open **http://127.0.0.1:8123** for the existing browser microphone demo. Choose a microphone and latency mode, start, then stop and download the labels. Audio stays in memory. One client is accepted at a time; an excessive backlog closes the session with an explicit error. Remote use needs a trusted HTTPS reverse proxy for browser microphone access.
 
 ```python
 import soundfile as sf
-from emeans_diar import SlotEMeansDiarizer
+from ediar_mlx import SlotEMeansDiarizer  # `from emeans_diar import ...` also works
 
-wav, sr = sf.read("meeting.wav", dtype="float32")             # mono
-
-# 1) streaming (default): audio is fed in 100 ms chunks like a live system
-dia = SlotEMeansDiarizer(device="cuda", streaming=True, latency="low_latency")
-for start, end, speaker in dia.diarize(wav, sr):
-    print(f"{start:7.2f} {end:7.2f} spk{speaker}")
-
-# 2) non-streaming: the whole file at once
-dia = SlotEMeansDiarizer(device="cuda", streaming=False)
-segments = dia.diarize(wav, sr)
-
-# 3) real streaming loop (live audio): incremental interface
-dia = SlotEMeansDiarizer(streaming=True)
-session = dia.new_session()
-for pcm in microphone_chunks():                               # 16 kHz int16 bytes, any chunk size
-    msgs = session.feed(pcm)                                  # provisional + revised labels
-session.feed(None, flush=True)
+wav, sr = sf.read("meeting.wav", dtype="float32")  # mono
+with SlotEMeansDiarizer(model_dir="models", streaming=True) as diarizer:
+    segments = diarizer.diarize(wav, sr)
+    session = diarizer.new_session()
+    updates = session.feed(pcm_int16_bytes)  # 16 kHz mono, any complete sample count
+    updates += session.feed(None, flush=True)
+    segments = session.segments()
+    session.close()
 ```
 
-Command line, RTTM on stdout:
+The Python wrapper calls the same native engine through `ctypes`. It supports `device="auto"`, `"gpu"` or `"mlx"`; CUDA and CPU inference selectors from upstream are not supported. `streaming=False` selects whole-recording inference. Streaming normalizes transport chunking to 100 ms internally, so the inherited `chunk_s` argument does not alter model scheduling.
 
-```bash
-python examples/diarize.py meeting.wav                        # streaming, 1.04 s
-python examples/diarize.py meeting.wav --latency very_low_latency
-python examples/diarize.py meeting.wav --offline              # non-streaming
+## Modes and runtime behavior
+
+| Mode | Model input buffer | Update interval | Revision horizon |
+|---|---:|---:|---:|
+| Low latency | 1.04 s | 0.72 s | 10 s |
+| Very low latency | 0.64 s | 0.48 s | 10 s |
+| Offline | Whole recording | One final result | None |
+
+Input-buffer sizes exclude initial clustering warm-up, model compute, audio capture and transport. The first streaming result normally needs about 1.6 seconds of classified frames. Speaker IDs are local to a session; they are not voice identities. Streaming feature buffers are bounded, while returned label history and the speaker registry grow with the recording. Offline inference retains the complete input/features.
+
+For reproducible FP32, loading an engine disables MLX TF32 **process-wide**. The default also lowers MLX's process-wide buffer cache limit to at most 256 MiB; Swift hosts can pass `maximumCacheBytes: nil` to retain their own cache policy. These settings affect other MLX workloads in the same process. See [integration details](docs/SWIFT.md).
+
+## Development and validation
+
+```sh
+sh tools/build_native.sh
+uv pip install -e '.[live,eval,reference]'
+xcodebuild -scheme EDiarization-Package -destination 'platform=macOS,arch=arm64' \
+  -configuration Release -derivedDataPath build/Tests ENABLE_TESTABILITY=YES test
+PYTHONPATH=python .venv/bin/python -m pytest Tests
+.venv/bin/python -m build --wheel
 ```
 
-The two upstream models are downloaded from their own repositories on first use (`HF_TOKEN` if they are gated for you).
-Install with `pip install -r requirements.txt`.
-
-## Results (streaming, 1.04 s input buffer, DER %, collar 0.25 s, overlap scored)
-
-| System | VoxConverse | AMI | ICSI | LibriSpeech-OpenSpk |
-|---|---|---|---|---|
-| Streaming Sortformer 4spk v2.1 | 14.1 | 8.3 | 27.7 | 41.4 |
-| Nemotron-3 head (8 slots) | 4.2 | **6.4** | **23.2** | 19.9 |
-| **eDIAR (after revision)** | **3.6** | **6.4** | **23.2** | **16.5** |
-
-## Results (non-streaming, whole session, DER %)
-
-| System | VoxConverse | AMI | ICSI | LibriSpeech-OpenSpk |
-|---|---|---|---|---|
-| Nemotron-3 head (8 slots, 30.4 s) | 3.28 | 6.07 | 22.50 | 18.16 |
-| **eDIAR** | **2.31** | **6.05** | **22.40** | **8.55** |
-
-Both tables report mean per-recording DER with a 0.25 s collar and overlapped speech scored, across 44 VoxConverse, 16 AMI, 15 ICSI, and 18 LibriSpeech-OpenSpk sessions.
-The frame-to-annotation conversion now [preserves simultaneous speakers](eval/README.md#note-on-overlapped-speech-fixed-in-befc8f0).
-AMI and ICSI remain close to the Nemotron-3 head; the larger gains are on VoxConverse and LibriSpeech-OpenSpk.
-Only verified rows and settings are shown. See [arXiv v1](https://arxiv.org/abs/2611.18529v1) for the historical tables and figures, not current scores.
-
-What this gives you:
-
-- **No cap on the number of speakers.** The 8-slot Nemotron-3 head becomes open-speaker without retraining; the paper shows the same for the 4-slot Streaming Sortformer.
-- **Robust on long meetings.** Bounded-window re-clustering and slot-anchored ids keep the error flat over hour-long meetings.
-- **Linking speakers across recordings.** Frame-level linking with e-means finds the same person across an archive of more than a thousand speakers, reaching the loss of Lloyd's k-means several times faster.
-- **Low and constant compute.** The cost per update does not grow with the meeting (real-time factor about 0.09 on a shared CPU host).
+Model-dependent tests need converted `models/` and reconstructed test audio. [Validation instructions](docs/VALIDATION.md) reproduce component parity, the 54 paired DER checks, timing, continuous-stream soak, wheel isolation and app bundling. CI separates model-free checks from a manually dispatched Metal run on a self-hosted Mac.
 
 ## Licenses
 
-Code: Apache-2.0 (see `LICENSE`, `NOTICE`). Vendored e-means: MIT (Meta). The models it downloads keep their own licenses
-(Nemotron-3 Diarization: openmdw-1.1; WeSpeaker ResNet34-LM: see its model card).
+Port and upstream code: Apache-2.0. The native e-means adaptation retains Meta's MIT terms. MLX/MLX Swift are MIT; Swift Numerics includes its Apache-2.0 Runtime Library Exception. See [NOTICE](NOTICE) and [LICENSES](LICENSES).
+
+Model assets retain their own licenses: [NVIDIA Nemotron-3 Diarization](https://huggingface.co/nvidia/Nemotron-3-Diarization) (OpenMDW-1.1) and [WeSpeaker ResNet34-LM](https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM) (CC-BY-4.0). The converter records provenance, revisions and attribution in each bundle. Include those notices and source license terms when distributing model assets with an app.

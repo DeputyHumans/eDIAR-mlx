@@ -1,0 +1,6 @@
+include Package.swift Package.resolved NOTICE
+recursive-include Sources *.swift *.cpp *.h
+recursive-include Tests/EDiarizationTests *.swift
+recursive-include examples/NativeDemo *.swift *.plist
+include tools/build_native.sh
+recursive-include LICENSES *.txt

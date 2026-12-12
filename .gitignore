@@ -1,2 +1,15 @@
 __pycache__/
 *.pyc
+*.profraw
+.venv/
+.build/
+.swiftpm/
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+models/
+artifacts/
+.DS_Store
+python/ediar_mlx/lib/

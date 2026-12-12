@@ -1,0 +1,41 @@
+name: Metal model validation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  models:
+    # Opt-in runner: Xcode, uv, and local LibriSpeech test-clean at LIBRISPEECH_ROOT.
+    runs-on: [self-hosted, macOS, ARM64, ediar-metal]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environment and models
+        run: |
+          uv venv --python 3.12
+          uv pip install '.[live,convert,reference,eval]'
+          .venv/bin/ediar-mlx convert --output models
+          .venv/bin/python eval/build_librispeech_openspk.py --librispeech "$LIBRISPEECH_ROOT" --out artifacts/openspk
+      - name: Numerical parity and all recordings
+        run: |
+          export DYLD_LIBRARY_PATH="$PWD/.venv/lib/python3.12/site-packages/torch/lib"
+          export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 PYTHONPATH=python
+          .venv/bin/python tools/reference_fixtures.py
+          build/DerivedData/Build/Products/Release/ediar-native parity models artifacts/parity
+          .venv/bin/python tools/check_parity.py
+          .venv/bin/python tools/evaluate.py --backend reference --output artifacts/evaluation-reference
+          .venv/bin/python tools/evaluate.py --backend native --output artifacts/evaluation-native
+          .venv/bin/python tools/compare_evaluation.py
+          .venv/bin/python -m pytest Tests eval/tests
+      - name: One hour per streaming mode
+        run: |
+          .venv/bin/python tools/soak.py --mode low_latency --output artifacts/soak-low.json
+          .venv/bin/python tools/soak.py --mode very_low_latency --output artifacts/soak-very-low.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation
+          path: |
+            artifacts/evaluation-*/results.json
+            artifacts/evaluation-comparison.json
+            artifacts/soak-*.json
+            artifacts/parity/report.json
